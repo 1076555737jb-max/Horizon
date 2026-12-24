@@ -1,22 +1,17 @@
 {
   "ai": {
-    "provider": "deepseek",
-    "model": "deepseek-flash",
-    "base_url": "https://api.deepseek.com",
-    "api_key_env": "DEEPSEEK_API_KEY",
+    "provider": "openai",
+    "model": "THUDM/GLM-Z1-9B-0414",
+    "base_url": "https://api.siliconflow.cn/v1",
+    "api_key_env": "SILICONFLOW",
     "temperature": 0.2,
-    "max_tokens": 4096,
-    "throttle_sec": 1,
+    "max_tokens": 8192,
+    "throttle_sec": 2,
     "languages": [
       "zh"
     ],
-    "analysis_concurrency": 4,
-    "enrichment_concurrency": 3,
-    "extra_body": {
-      "thinking": {
-        "type": "disabled"
-      }
-    }
+    "analysis_concurrency": 2,
+    "enrichment_concurrency": 1
   },
   "processing": {
     "profiles_dir": "profiles",
