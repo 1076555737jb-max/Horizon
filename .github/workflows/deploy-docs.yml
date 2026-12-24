@@ -38,6 +38,41 @@ jobs:
         uses: actions/checkout@v6
         with:
           ref: main
+      - name: Validate DeepSeek API key
+        if: ${{ !inputs.publish_only }}
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+          config = json.load(open("data/config.github.json", encoding="utf-8"))["ai"]
+          key = os.environ.get("DEEPSEEK_API_KEY", "")
+          if not key.strip():
+              raise SystemExit("::error::DEEPSEEK_API_KEY is missing from repository secrets")
+          if key != key.strip():
+              raise SystemExit("::error::The API key has leading or trailing whitespace. Update the repository secret.")
+          base = config.get("base_url", "").rstrip("/")
+          if base != "https://api.deepseek.com":
+              print("Official DeepSeek preflight skipped for a custom API endpoint.")
+              raise SystemExit(0)
+          request = urllib.request.Request(base + "/models", headers={"Authorization": "Bearer " + key.strip()})
+          try:
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  available = {model.get("id") for model in json.load(response).get("data", [])}
+          except urllib.error.HTTPError as error:
+              if error.code == 401:
+                  raise SystemExit("::error::DeepSeek rejected API authentication (HTTP 401). Update the repository secret using an official API key.")
+              raise SystemExit(f"::error::DeepSeek API preflight failed with HTTP {error.code}")
+          except (urllib.error.URLError, TimeoutError):
+              raise SystemExit("::error::Could not reach the DeepSeek API during preflight")
+          if config["model"] not in available:
+              raise SystemExit("::error::The configured model is unavailable for this API key")
+          print("DeepSeek authentication and configured model verified.")
+          PY
       - name: Set up Python
         if: ${{ !inputs.publish_only }}
         uses: actions/setup-python@v5

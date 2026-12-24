@@ -1,7 +1,7 @@
 {
   "ai": {
     "provider": "deepseek",
-    "model": "deepseek-v4-flash",
+    "model": "deepseek-flash",
     "base_url": "https://api.deepseek.com",
     "api_key_env": "DEEPSEEK_API_KEY",
     "temperature": 0.2,
@@ -11,7 +11,12 @@
       "zh"
     ],
     "analysis_concurrency": 4,
-    "enrichment_concurrency": 3
+    "enrichment_concurrency": 3,
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    }
   },
   "processing": {
     "profiles_dir": "profiles",
