@@ -1,11 +1,12 @@
 theme: jekyll-theme-cayman
-title: Horizon Daily
-description: AI-curated daily digest of tech and research news
+title: Horizon 每日资讯
+description: 每日精选新闻 · 国内国际 · 财经科技 · 地方与规划专题
 baseurl: "/Horizon" # the subpath of your site, e.g. /blog
-url: "https://thysrael.github.io" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://1076555737jb-max.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 
 # Build settings
 markdown: kramdown
+timezone: Asia/Shanghai
 future: true # Allow future posts to be published
 plugins:
   - jekyll-feed

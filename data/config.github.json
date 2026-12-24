@@ -4,210 +4,298 @@
     "model": "deepseek-v4-flash",
     "base_url": "https://api.deepseek.com",
     "api_key_env": "DEEPSEEK_API_KEY",
-    "temperature": 0.3,
-    "max_tokens": 8192,
+    "temperature": 0.2,
+    "max_tokens": 4096,
     "throttle_sec": 1,
     "languages": [
-      "zh",
-      "en"
+      "zh"
     ],
-    "analysis_concurrency": 5,
-    "enrichment_concurrency": 5
+    "analysis_concurrency": 4,
+    "enrichment_concurrency": 3
   },
   "processing": {
     "profiles_dir": "profiles",
-    "default_profile": "tech-news",
+    "default_profile": "china",
     "profile_settings": {
-      "tech-news": {
-        "threshold": 7.0,
+      "china": {
+        "threshold": 6,
         "topic_dedup": true
       },
-      "tech-blog": {
-        "threshold": 4.0,
-        "topic_dedup": false
+      "world": {
+        "threshold": 6,
+        "topic_dedup": true
       },
-      "finance-news": {
-        "threshold": 7.0,
+      "economy": {
+        "threshold": 6,
+        "topic_dedup": true
+      },
+      "society": {
+        "threshold": 6,
+        "topic_dedup": true
+      },
+      "science-tech": {
+        "threshold": 6,
+        "topic_dedup": true
+      },
+      "culture-edu": {
+        "threshold": 6,
+        "topic_dedup": true
+      },
+      "sports-ent": {
+        "threshold": 6,
+        "topic_dedup": true
+      },
+      "jiangxi-jiujiang": {
+        "threshold": 6,
+        "topic_dedup": true
+      },
+      "spatial-planning": {
+        "threshold": 6,
+        "topic_dedup": true
+      },
+      "career": {
+        "threshold": 6,
+        "topic_dedup": true
+      },
+      "opensource-tools": {
+        "threshold": 6,
         "topic_dedup": true
       }
     }
   },
   "sources": {
-    "github": [
-      {
-        "type": "user_events",
-        "username": "karpathy",
-        "enabled": true,
-        "profile": "tech-news"
-      },
-      {
-        "type": "repo_releases",
-        "owner": "vllm-project",
-        "repo": "vllm",
-        "enabled": true,
-        "profile": "tech-news"
-      },
-      {
-        "type": "repo_releases",
-        "owner": "sgl-project",
-        "repo": "sglang",
-        "enabled": true,
-        "profile": "tech-news"
-      },
-      {
-        "type": "repo_releases",
-        "owner": "triton-lang",
-        "repo": "triton",
-        "enabled": true,
-        "profile": "tech-news"
-      }
-    ],
+    "github": [],
     "hackernews": {
-      "enabled": true,
-      "fetch_top_stories": 30,
-      "min_score": 150,
-      "profile": "tech-news"
+      "enabled": false
     },
     "rss": [
       {
-        "name": "Simon Willison",
-        "url": "https://simonwillison.net/atom/everything/",
+        "name": "江西与九江 · Google 新闻",
+        "url": "https://news.google.com/rss/search?q=(%E4%B9%9D%E6%B1%9F%20OR%20%E6%B5%94%E9%98%B3%20OR%20%E6%BF%82%E6%BA%AA%20OR%20%E6%9F%B4%E6%A1%91%20OR%20%E5%BA%90%E5%B1%B1%20OR%20%E9%83%BD%E6%98%8C%20OR%20%E6%B1%9F%E8%A5%BF)%20(%E8%B4%A2%E6%94%BF%20OR%20%E5%80%BA%E5%8A%A1%20OR%20%E5%85%AC%E5%91%8A%20OR%20%E8%A7%84%E5%88%92%20OR%20%E5%BB%BA%E8%AE%BE%20OR%20%E6%8B%9B%E6%A0%87%20OR%20%E5%9C%9F%E5%9C%B0%20OR%20%E7%BB%8F%E6%B5%8E%20OR%20%E4%BA%A7%E4%B8%9A%20OR%20%E6%B0%91%E7%94%9F%20OR%20%E4%BA%8B%E6%95%85%20OR%20%E9%80%9A%E6%8A%A5%20OR%20%E7%8E%AF%E4%BF%9D%20OR%20%E4%BA%A4%E9%80%9A)%20when%3A2d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant",
         "enabled": true,
-        "category": "ai-tools",
-        "profile": "tech-news"
+        "category": "jiangxi-jiujiang",
+        "profile": "jiangxi-jiujiang",
+        "max_items": 16
       },
       {
-        "name": "vLLM Blog",
-        "url": "https://vllm.ai/blog/rss.xml",
+        "name": "城乡规划与自然资源 · Google 新闻",
+        "url": "https://news.google.com/rss/search?q=(%E5%9B%BD%E5%9C%9F%E7%A9%BA%E9%97%B4%E8%A7%84%E5%88%92%20OR%20%E8%AF%A6%E7%BB%86%E8%A7%84%E5%88%92%20OR%20%E5%9F%8E%E5%B8%82%E6%9B%B4%E6%96%B0%20OR%20%E5%9B%BD%E5%9C%9F%E7%A9%BA%E9%97%B4%20OR%20%E8%87%AA%E7%84%B6%E8%B5%84%E6%BA%90%E9%83%A8%20OR%20%E5%9C%9F%E5%9C%B0%E6%94%BF%E7%AD%96%20OR%20%E5%9F%8E%E9%95%87%E5%BC%80%E5%8F%91%E8%BE%B9%E7%95%8C%20OR%20%E6%B0%B8%E4%B9%85%E5%9F%BA%E6%9C%AC%E5%86%9C%E7%94%B0%20OR%20%E4%B9%A1%E6%9D%91%E8%A7%84%E5%88%92%20OR%20GIS%20OR%20%E5%AD%98%E9%87%8F%E7%9B%98%E6%B4%BB)%20(%E6%94%BF%E7%AD%96%20OR%20%E8%A7%84%E8%8C%83%20OR%20%E5%8F%91%E5%B8%83%20OR%20%E5%85%AC%E5%91%8A%20OR%20%E6%A1%88%E4%BE%8B%20OR%20%E8%AF%95%E7%82%B9%20OR%20%E6%8A%80%E6%9C%AF)%20when%3A2d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant",
         "enabled": true,
-        "category": "llm-inference",
-        "profile": "tech-blog",
-        "content_extractor": "trafilatura"
+        "category": "spatial-planning",
+        "profile": "spatial-planning",
+        "max_items": 16
       },
       {
-        "name": "Sean Goedecke",
-        "url": "https://www.seangoedecke.com/rss.xml",
+        "name": "就业与职业机会 · Google 新闻",
+        "url": "https://news.google.com/rss/search?q=(%E5%85%AC%E5%8A%A1%E5%91%98%20OR%20%E4%BA%8B%E4%B8%9A%E5%8D%95%E4%BD%8D%20OR%20%E5%9B%BD%E4%BC%81%20OR%20%E5%A4%AE%E4%BC%81%20OR%20%E5%A4%96%E4%BC%81%20OR%20%E5%B0%B1%E4%B8%9A%20OR%20%E6%8B%9B%E8%81%98%20OR%20%E7%A4%BE%E6%8B%9B)%20(%E5%85%AC%E5%91%8A%20OR%20%E6%8B%9B%E5%BD%95%20OR%20%E6%8A%A5%E5%90%8D%20OR%20%E6%8B%9B%E8%81%98%20OR%20%E6%94%BF%E7%AD%96%20OR%20%E8%80%83%E8%AF%95)%20(%E6%B1%9F%E8%A5%BF%20OR%20%E4%B9%9D%E6%B1%9F%20OR%20%E5%8D%97%E6%98%8C%20OR%20%E5%85%A8%E5%9B%BD%20OR%20%E4%B8%AD%E5%9B%BD)%20when%3A2d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant",
         "enabled": true,
-        "category": "software-engineering",
-        "profile": "tech-blog",
-        "content_extractor": "trafilatura"
+        "category": "career",
+        "profile": "career",
+        "max_items": 12
       },
       {
-        "name": "CNBC Finance",
-        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+        "name": "国内时政 · Google 新闻",
+        "url": "https://news.google.com/rss/search?q=%E4%B8%AD%E5%9B%BD%20(%E5%9B%BD%E5%8A%A1%E9%99%A2%20OR%20%E4%B8%AD%E5%A4%AE%20OR%20%E4%BA%BA%E5%A4%A7%20OR%20%E6%94%BF%E7%AD%96%20OR%20%E6%94%B9%E9%9D%A9%20OR%20%E7%9B%91%E7%AE%A1%20OR%20%E7%9B%91%E5%AF%9F)%20when%3A1d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant",
         "enabled": true,
-        "category": "finance",
-        "profile": "finance-news",
-        "content_extractor": "trafilatura"
+        "category": "china",
+        "profile": "china",
+        "max_items": 12
       },
       {
-        "name": "GitHub Trending - Daily",
+        "name": "国际新闻 · Google 新闻",
+        "url": "https://news.google.com/rss/search?q=(%E5%9B%BD%E9%99%85%20OR%20%E5%A4%96%E4%BA%A4%20OR%20%E8%81%94%E5%90%88%E5%9B%BD%20OR%20%E7%BE%8E%E5%9B%BD%20OR%20%E6%AC%A7%E6%B4%B2%20OR%20%E4%BA%9A%E5%A4%AA%20OR%20%E4%B8%AD%E4%B8%9C)%20(%E6%94%BF%E7%AD%96%20OR%20%E5%86%B2%E7%AA%81%20OR%20%E9%80%89%E4%B8%BE%20OR%20%E5%8D%8F%E8%AE%AE%20OR%20%E8%B4%B8%E6%98%93%20OR%20%E4%BC%9A%E6%99%A4)%20when%3A1d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant",
+        "enabled": true,
+        "category": "world",
+        "profile": "world",
+        "max_items": 12
+      },
+      {
+        "name": "财经与商业 · Google 新闻",
+        "url": "https://news.google.com/rss/search?q=(%E4%B8%AD%E5%9B%BD%20OR%20%E5%85%A8%E7%90%83)%20(%E5%AE%8F%E8%A7%82%E7%BB%8F%E6%B5%8E%20OR%20%E8%B4%A2%E6%94%BF%20OR%20%E8%B4%A7%E5%B8%81%E6%94%BF%E7%AD%96%20OR%20%E6%88%BF%E5%9C%B0%E4%BA%A7%20OR%20%E5%9C%B0%E6%96%B9%E5%80%BA%20OR%20%E9%87%91%E8%9E%8D%20OR%20%E4%BA%A7%E4%B8%9A%20OR%20%E6%B6%88%E8%B4%B9%20OR%20%E5%A4%96%E8%B4%B8%20OR%20%E4%BC%81%E4%B8%9A)%20when%3A1d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant",
+        "enabled": true,
+        "category": "economy",
+        "profile": "economy",
+        "max_items": 12
+      },
+      {
+        "name": "社会与民生 · Google 新闻",
+        "url": "https://news.google.com/rss/search?q=%E4%B8%AD%E5%9B%BD%20(%E7%A4%BE%E4%BC%9A%20OR%20%E6%B0%91%E7%94%9F%20OR%20%E7%A4%BE%E4%BF%9D%20OR%20%E5%8C%BB%E7%96%97%20OR%20%E4%BA%A4%E9%80%9A%20OR%20%E6%B6%88%E8%B4%B9%E7%BB%B4%E6%9D%83%20OR%20%E5%85%BB%E8%80%81%20OR%20%E5%85%AC%E5%85%B1%E5%AE%89%E5%85%A8%20OR%20%E7%8E%AF%E5%A2%83%20OR%20%E6%B3%95%E6%B2%BB)%20when%3A1d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant",
+        "enabled": true,
+        "category": "society",
+        "profile": "society",
+        "max_items": 12
+      },
+      {
+        "name": "科技与科学 · Google 新闻",
+        "url": "https://news.google.com/rss/search?q=(%E7%A7%91%E6%8A%80%20OR%20%E7%A7%91%E5%AD%A6%20OR%20%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%20OR%20%E8%8A%AF%E7%89%87%20OR%20%E8%88%AA%E5%A4%A9%20OR%20%E5%8C%BB%E5%AD%A6%E7%A0%94%E7%A9%B6%20OR%20%E8%83%BD%E6%BA%90%E6%8A%80%E6%9C%AF%20OR%20%E6%95%B0%E5%AD%97%E5%8C%96)%20(%E5%8F%91%E5%B8%83%20OR%20%E7%A0%94%E7%A9%B6%20OR%20%E7%AA%81%E7%A0%B4%20OR%20%E8%BF%9B%E5%B1%95%20OR%20%E6%94%BF%E7%AD%96%20OR%20%E4%BA%A7%E4%B8%9A)%20when%3A1d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant",
+        "enabled": true,
+        "category": "science-tech",
+        "profile": "science-tech",
+        "max_items": 12
+      },
+      {
+        "name": "教育与文化 · Google 新闻",
+        "url": "https://news.google.com/rss/search?q=%E4%B8%AD%E5%9B%BD%20(%E6%95%99%E8%82%B2%20OR%20%E9%AB%98%E6%A0%A1%20OR%20%E8%81%8C%E4%B8%9A%E6%95%99%E8%82%B2%20OR%20%E6%96%87%E5%8C%96%20OR%20%E5%8D%9A%E7%89%A9%E9%A6%86%20OR%20%E5%87%BA%E7%89%88%20OR%20%E6%96%87%E6%97%85%20OR%20%E6%96%87%E5%8C%96%E6%94%BF%E7%AD%96)%20(%E6%94%BF%E7%AD%96%20OR%20%E6%94%B9%E9%9D%A9%20OR%20%E5%8F%91%E5%B8%83%20OR%20%E5%8F%91%E5%B1%95%20OR%20%E4%BA%8B%E4%BB%B6)%20when%3A1d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant",
+        "enabled": true,
+        "category": "culture-edu",
+        "profile": "culture-edu",
+        "max_items": 12
+      },
+      {
+        "name": "体育与文娱 · Google 新闻",
+        "url": "https://news.google.com/rss/search?q=(%E4%BD%93%E8%82%B2%20OR%20%E5%A5%A5%E8%BF%90%20OR%20%E8%B6%B3%E7%90%83%20OR%20%E7%AF%AE%E7%90%83%20OR%20%E8%B5%9B%E4%BA%8B%20OR%20%E7%94%B5%E5%BD%B1%20OR%20%E9%9F%B3%E4%B9%90%20OR%20%E6%96%87%E5%A8%B1)%20(%E6%AF%94%E8%B5%9B%20OR%20%E5%86%A0%E5%86%9B%20OR%20%E8%B5%9B%E4%BA%8B%20OR%20%E4%B8%8A%E6%98%A0%20OR%20%E8%8E%B7%E5%A5%96%20OR%20%E7%BA%AA%E5%BD%95%20OR%20%E6%94%BF%E7%AD%96)%20when%3A1d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant",
+        "enabled": true,
+        "category": "sports-ent",
+        "profile": "sports-ent",
+        "max_items": 12
+      },
+      {
+        "name": "BBC World",
+        "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+        "enabled": true,
+        "category": "world",
+        "profile": "world",
+        "max_items": 8
+      },
+      {
+        "name": "DW News",
+        "url": "https://rss.dw.com/rdf/rss-en-all",
+        "enabled": true,
+        "category": "world",
+        "profile": "world",
+        "max_items": 7
+      },
+      {
+        "name": "国内权威媒体",
+        "url": "https://news.google.com/rss/search?q=%E4%B8%AD%E5%9B%BD%20%E6%94%BF%E7%AD%96%20(site%3Agov.cn%20OR%20site%3Anews.cn%20OR%20site%3Apeople.com.cn%20OR%20site%3Acctv.com)%20when%3A1d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant",
+        "enabled": true,
+        "category": "china",
+        "profile": "china",
+        "max_items": 8
+      },
+      {
+        "name": "BBC Science and Environment",
+        "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+        "enabled": true,
+        "category": "science-tech",
+        "profile": "science-tech",
+        "max_items": 6
+      },
+      {
+        "name": "GitHub Trending · 每日",
         "url": "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml",
         "enabled": true,
-        "category": "github-trending",
-        "profile": "tech-news"
-      },
-      {
-        "name": "Semianalysis",
-        "url": "https://newsletter.semianalysis.com/feed",
-        "enabled": true,
-        "category": "semiconductors",
-        "profile": "tech-news"
-      },
-      {
-        "name": "LWN.net",
-        "url": "https://lwn.net/headlines/full_text?key=${LWN_KEY}",
-        "enabled": true,
-        "category": "linux-kernel",
-        "profile": "tech-news"
+        "category": "opensource-tools",
+        "profile": "opensource-tools",
+        "max_items": 22
       }
     ],
     "reddit": {
-      "enabled": true,
-      "subreddits": [
-        {
-          "subreddit": "MachineLearning",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
-        },
-        {
-          "subreddit": "LocalLLaMA",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
-        }
-      ],
-      "users": [],
-      "fetch_comments": 10
+      "enabled": false
     },
     "telegram": {
-      "enabled": true,
-      "channels": [
-        {
-          "channel": "zaihuapd",
-          "enabled": true,
-          "fetch_limit": 20,
-          "profile": ["tech-news", "finance-news"]
-        }
-      ]
+      "enabled": false
     }
   },
   "collection": {
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": null,
+    "max_items": 45,
+    "group_by": "profile",
     "profile_order": [
-      "tech-news",
-      "tech-blog",
-      "finance-news"
+      "china",
+      "world",
+      "economy",
+      "society",
+      "science-tech",
+      "culture-edu",
+      "sports-ent",
+      "jiangxi-jiujiang",
+      "spatial-planning",
+      "career",
+      "opensource-tools"
     ],
-    "category_groups": {},
-    "default_group": "other",
-    "default_group_limit": null
-  },
-  "webhook": {
-    "enabled": true,
-    "url_env": "HORIZON_WEBHOOK_URL",
-    "delivery": "summary_and_items",
-    "overview_position": "last",
-    "platform": "feishu",
-    "layout": "collapsible",
-    "fallback_layout": "markdown",
-    "languages": [
-      "zh"
-    ],
-    "request_body": {
-      "msg_type": "interactive",
-      "card": {
-        "schema": "2.0",
-        "config": {
-          "wide_screen_mode": true
-        },
-        "header": {
-          "title": {
-            "tag": "plain_text",
-            "content": "#{message_title}"
-          },
-          "template": "blue"
-        },
-        "body": {
-          "elements": [
-            {
-              "tag": "markdown",
-              "content": "#{summary}"
-            }
-          ]
-        }
+    "category_groups": {
+      "china": {
+        "name": "国内时政",
+        "limit": 4,
+        "categories": [
+          "china"
+        ]
+      },
+      "world": {
+        "name": "国际新闻",
+        "limit": 4,
+        "categories": [
+          "world"
+        ]
+      },
+      "economy": {
+        "name": "财经与商业",
+        "limit": 4,
+        "categories": [
+          "economy"
+        ]
+      },
+      "society": {
+        "name": "社会与民生",
+        "limit": 4,
+        "categories": [
+          "society"
+        ]
+      },
+      "science-tech": {
+        "name": "科技与科学",
+        "limit": 4,
+        "categories": [
+          "science-tech"
+        ]
+      },
+      "culture-edu": {
+        "name": "教育与文化",
+        "limit": 3,
+        "categories": [
+          "culture-edu"
+        ]
+      },
+      "sports-ent": {
+        "name": "体育与文娱",
+        "limit": 3,
+        "categories": [
+          "sports-ent"
+        ]
+      },
+      "jiangxi-jiujiang": {
+        "name": "江西与九江",
+        "limit": 5,
+        "categories": [
+          "jiangxi-jiujiang"
+        ]
+      },
+      "spatial-planning": {
+        "name": "城乡规划与自然资源",
+        "limit": 5,
+        "categories": [
+          "spatial-planning"
+        ]
+      },
+      "career": {
+        "name": "就业与职业机会",
+        "limit": 4,
+        "categories": [
+          "career"
+        ]
+      },
+      "opensource-tools": {
+        "name": "开源项目与效率工具",
+        "limit": 5,
+        "categories": [
+          "opensource-tools"
+        ]
       }
     },
-    "headers": ""
+    "default_group": "other",
+    "default_group_limit": 1
   }
 }

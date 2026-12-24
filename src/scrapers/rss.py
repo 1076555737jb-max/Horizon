@@ -220,6 +220,9 @@ class RSSScraper(BaseScraper):
         link_entries = _link_entries(response, link_base, feed.entries)
         pairs = zip(feed.entries, link_entries, strict=True)
         for ordinal, (entry, link_entry) in enumerate(pairs, start=1):
+            # Optional per-feed budget limits candidate items before AI calls.
+            if source.max_items is not None and len(result.items) >= source.max_items:
+                break
             try:
                 published_at = self._parse_date(entry)
                 if not published_at or published_at < since:
