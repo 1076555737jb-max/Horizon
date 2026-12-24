@@ -1,7 +1,7 @@
 {
   "ai": {
     "provider": "openai",
-    "model": "gemini-4-hydrogen-low",
+    "model": "gemini-3.8-flash-low",
     "base_url": "https://byesu.com/v1",
     "api_key_env": "BYESU",
     "temperature": 0.2,

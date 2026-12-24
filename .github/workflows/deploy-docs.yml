@@ -59,7 +59,7 @@ jobs:
           if (base != "https://byesu.com/v1"
               or config.get("provider") != "openai"
               or config.get("api_key_env") != "BYESU"
-              or config.get("model") != "gemini-4-hydrogen-low"
+              or config.get("model") != "gemini-3.8-flash-low"
               or config.get("provider_chain")):
               raise SystemExit("::error::Expected the pinned Byesu Gemini model and no model fallback")
           payload = {
@@ -82,7 +82,23 @@ jobs:
               with urllib.request.urlopen(request, timeout=120) as response:
                   result = json.load(response)
           except urllib.error.HTTPError as error:
-              if error.code == 404:
+              if error.code in (404, 429):
+                  # Log a coarse error category, never raw provider payload or token.
+                  try:
+                      raw = error.read(65536).decode("utf-8", errors="replace").lower()
+                      categories = {
+                          "insufficient_quota": ("insufficient_quota", "quota exceeded", "余额不足", "额度不足"),
+                          "rate_limit": ("rate limit", "rate_limit", "too many requests", "频率限制"),
+                          "upstream_unavailable": ("no available channel", "upstream", "无可用渠道"),
+                          "model_not_found": ("model_not_found", "model not found", "模型不存在"),
+                          "edge_challenge": ("cloudflare", "captcha", "challenge-platform"),
+                      }
+                      print("Provider error category: " + ", ".join(
+                          name for name, patterns in categories.items()
+                          if any(pattern in raw for pattern in patterns)
+                      ))
+                  except (OSError, ValueError):
+                      pass
                   # Discover only model IDs, not credentials or error response bodies.
                   try:
                       models_request = urllib.request.Request(
