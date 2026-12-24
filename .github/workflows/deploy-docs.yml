@@ -147,6 +147,7 @@ jobs:
         if: ${{ !inputs.publish_only }}
         run: uv sync
       - name: Generate Chinese daily report
+        id: generate
         if: ${{ !inputs.publish_only }}
         env:
           BYESU: ${{ secrets.BYESU }}
@@ -158,9 +159,26 @@ jobs:
           rm -f "$report"
           uv run horizon --hours 24
           test -s "$report" || { echo "::error::No fresh Chinese report was generated"; exit 1; }
+          echo "report=$report" >> "$GITHUB_OUTPUT"
+      - name: Preserve generated report artifact
+        if: ${{ !inputs.publish_only }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: horizon-chinese-report
+          path: ${{ steps.generate.outputs.report }}
+          if-no-files-found: error
+          retention-days: 3
+      - name: Archive Chinese daily report
+        if: ${{ !inputs.publish_only }}
+        env:
+          REPORT_PATH: ${{ steps.generate.outputs.report }}
+        run: |
+          set -euo pipefail
+          report="$REPORT_PATH"
+          test -s "$report" || { echo "::error::No report to archive"; exit 1; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "$report"
+          git add -f -- "$report"
           if ! git diff --cached --quiet; then
             git commit -m "Archive Horizon daily report $(date +%F)"
             git push origin HEAD:main
