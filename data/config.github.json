@@ -1,17 +1,17 @@
 {
   "ai": {
     "provider": "openai",
-    "model": "THUDM/GLM-Z1-9B-0414",
-    "base_url": "https://api.siliconflow.cn/v1",
-    "api_key_env": "SILICONFLOW",
+    "model": "gemini-3.5-flash-lite",
+    "base_url": "https://byesu.com/v1",
+    "api_key_env": "BYESU",
     "temperature": 0.2,
-    "max_tokens": 8192,
-    "throttle_sec": 2,
+    "max_tokens": 4096,
+    "throttle_sec": 1,
     "languages": [
       "zh"
     ],
-    "analysis_concurrency": 2,
-    "enrichment_concurrency": 1
+    "analysis_concurrency": 4,
+    "enrichment_concurrency": 3
   },
   "processing": {
     "profiles_dir": "profiles",

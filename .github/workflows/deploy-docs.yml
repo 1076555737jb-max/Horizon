@@ -22,12 +22,12 @@ on:
 
 concurrency:
   group: horizon-daily-pages
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 45
     permissions:
       contents: write
       pages: read
@@ -38,10 +38,10 @@ jobs:
         uses: actions/checkout@v6
         with:
           ref: main
-      - name: Validate SiliconFlow API key and free model
+      - name: Validate Byesu API key and Gemini model
         if: ${{ !inputs.publish_only }}
         env:
-          SILICONFLOW: ${{ secrets.SILICONFLOW }}
+          BYESU: ${{ secrets.BYESU }}
         run: |
           python3 - <<'PY'
           import json
@@ -50,18 +50,18 @@ jobs:
           import urllib.request
 
           config = json.load(open("data/config.github.json", encoding="utf-8"))["ai"]
-          key = os.environ.get("SILICONFLOW", "")
+          key = os.environ.get("BYESU", "")
           if not key.strip():
-              raise SystemExit("::error::SILICONFLOW is missing from repository secrets")
+              raise SystemExit("::error::BYESU is missing from repository secrets")
           if key != key.strip():
               raise SystemExit("::error::The API key has leading or trailing whitespace. Update the repository secret.")
           base = config.get("base_url", "").rstrip("/")
-          if (base != "https://api.siliconflow.cn/v1"
+          if (base != "https://byesu.com/v1"
               or config.get("provider") != "openai"
-              or config.get("api_key_env") != "SILICONFLOW"
-              or config.get("model") != "THUDM/GLM-Z1-9B-0414"
+              or config.get("api_key_env") != "BYESU"
+              or config.get("model") != "gemini-3.5-flash-lite"
               or config.get("provider_chain")):
-              raise SystemExit("::error::Expected the pinned free SiliconFlow China model and no paid fallback")
+              raise SystemExit("::error::Expected the pinned Byesu Gemini model and no model fallback")
           payload = {
               "model": config["model"],
               "messages": [
@@ -83,21 +83,21 @@ jobs:
                   result = json.load(response)
           except urllib.error.HTTPError as error:
               hints = {
-                  401: "Authentication rejected; check the SILICONFLOW secret and China endpoint.",
-                  402: "Account balance or billing restriction; no paid fallback will be used.",
-                  403: "Account/model access denied; check real-name verification and model access.",
-                  429: "Free-model quota or rate limit reached; retry later.",
+                  401: "Authentication rejected; check the BYESU secret and endpoint.",
+                  402: "Account balance or billing restriction; check Byesu balance.",
+                  403: "Account/model access denied; check the Byesu token group and model access.",
+                  429: "Byesu rate limit reached; retry later.",
               }
-              raise SystemExit(f"::error::SiliconFlow preflight HTTP {error.code}. {hints.get(error.code, 'Check the configured model and API parameters.')}")
+              raise SystemExit(f"::error::Byesu preflight HTTP {error.code}. {hints.get(error.code, 'Check the configured model and API parameters.')}")
           except (urllib.error.URLError, TimeoutError):
-              raise SystemExit("::error::Could not reach SiliconFlow chat API during preflight")
+              raise SystemExit("::error::Could not reach Byesu chat API during preflight")
           try:
               answer = json.loads(result["choices"][0]["message"]["content"])
               if answer.get("ok") is not True:
                   raise ValueError("Unexpected JSON")
           except (KeyError, IndexError, TypeError, ValueError, AttributeError):
-              raise SystemExit("::error::SiliconFlow returned an invalid JSON test response")
-          print("SiliconFlow China authentication, free model access and JSON chat verified.")
+              raise SystemExit("::error::Byesu returned an invalid JSON test response")
+          print("Byesu authentication, Gemini model access and JSON chat verified.")
           PY
       - name: Set up Python
         if: ${{ !inputs.publish_only }}
@@ -115,10 +115,10 @@ jobs:
       - name: Generate Chinese daily report
         if: ${{ !inputs.publish_only }}
         env:
-          SILICONFLOW: ${{ secrets.SILICONFLOW }}
+          BYESU: ${{ secrets.BYESU }}
         run: |
           set -euo pipefail
-          test -n "$SILICONFLOW" || { echo "::error::SILICONFLOW is missing"; exit 1; }
+          test -n "$BYESU" || { echo "::error::BYESU is missing"; exit 1; }
           cp data/config.github.json data/config.json
           report="docs/_posts/$(date +%F)-summary-zh.md"
           rm -f "$report"

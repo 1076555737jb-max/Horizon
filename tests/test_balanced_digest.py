@@ -284,8 +284,19 @@ def test_appends_profiles_missing_from_configured_order() -> None:
         "tech-news",
         "tech-blog",
         "ai-creator",
+        "career",
+        "china",
+        "culture-edu",
+        "economy",
         "finance-news",
         "flightsim-news",
+        "jiangxi-jiujiang",
+        "opensource-tools",
+        "science-tech",
+        "society",
+        "spatial-planning",
+        "sports-ent",
+        "world",
     ]
 
 
