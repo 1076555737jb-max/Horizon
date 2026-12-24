@@ -59,7 +59,7 @@ jobs:
           if (base != "https://byesu.com/v1"
               or config.get("provider") != "openai"
               or config.get("api_key_env") != "BYESU"
-              or config.get("model") != "gemini-3.5-flash-lite"
+              or config.get("model") != "gemini-4-hydrogen-low"
               or config.get("provider_chain")):
               raise SystemExit("::error::Expected the pinned Byesu Gemini model and no model fallback")
           payload = {
@@ -82,10 +82,28 @@ jobs:
               with urllib.request.urlopen(request, timeout=120) as response:
                   result = json.load(response)
           except urllib.error.HTTPError as error:
+              if error.code == 404:
+                  # Discover only model IDs, not credentials or error response bodies.
+                  try:
+                      models_request = urllib.request.Request(
+                          base + "/models", headers={"Authorization": "Bearer " + key}
+                      )
+                      with urllib.request.urlopen(models_request, timeout=20) as response:
+                          available = json.load(response).get("data", [])
+                      gemini = sorted({
+                          model["id"] for model in available
+                          if isinstance(model.get("id"), str)
+                          and model["id"].startswith("gemini-")
+                          and all(ch.isalnum() or ch in ".-_" for ch in model["id"])
+                      })
+                      print("Available Gemini model IDs: " + ", ".join(gemini))
+                  except (urllib.error.URLError, TimeoutError, ValueError, AttributeError, TypeError):
+                      print("Could not inspect the token's model list.")
               hints = {
                   401: "Authentication rejected; check the BYESU secret and endpoint.",
                   402: "Account balance or billing restriction; check Byesu balance.",
                   403: "Account/model access denied; check the Byesu token group and model access.",
+                  404: "Model not found or unavailable in this token group.",
                   429: "Byesu rate limit reached; retry later.",
               }
               raise SystemExit(f"::error::Byesu preflight HTTP {error.code}. {hints.get(error.code, 'Check the configured model and API parameters.')}")
